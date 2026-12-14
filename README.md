@@ -180,4 +180,18 @@ node tests/screenshot.mjs      # 浏览器端：渲染、添加任务交互、�
 
 ---
 
+## 九、WorkBuddy 托管链接部署说明
+
+托管链接：https://prism-ai-studio.app.workbuddy.host/?sharecode=PSJFC3GFSN
+
+托管沙箱复用旧 `node_modules`，只用 Windows 平台的 rollup 原生二进制，Vite 启动会因缺 `@rollup/rollup-linux-x64-gnu` 失败。因此托管端**不走 Node/Vite dev server**，改为纯静态托管：
+
+- 构建产物放在 `static-site/`（`npm run build` 后执行 `cp -r dist/. static-site/`），相对路径资源可直接静态服务。
+- 发布参数：`language: static`，`startCmd: python3 -m http.server 3000 --bind 0.0.0.0 --directory static-site`，`entryHtml: static-site/index.html`。端口写 3000（沙箱固定端口，`$PORT` 在该环境未展开）。
+- `package-lock.json` 已移除并加入 `.gitignore`，避免平台相关 lock 污染其他环境安装。
+
+更新托管内容：本地 `npm run build` → 同步 `dist/.` 到 `static-site/` → 用上述参数重新发布。
+
+---
+
 *Built for DeepWisdom ROOT · AI Native Full-stack Engineer 笔试*
