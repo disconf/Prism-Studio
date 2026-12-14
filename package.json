@@ -1,0 +1,21 @@
+{
+  "name": "prism-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Prism Studio - 多智能体驱动的 AI 应用生成工作台 (Atoms Demo)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "playwright-core": "^1.66.0",
+    "vite": "^5.4.11"
+  }
+}
