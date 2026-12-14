@@ -28,7 +28,8 @@ export function gameApp(spec) {
     @media(max-width:480px){.app{padding:14px 10px}}
   `
   const script = `
-    let g=store.load(null)||{b:newboard(),s:0,best:0};if(!g.b)g.b=newboard();
+    let g=store.load(null)||{b:newboard(),s:0,best:0};
+    if(!Array.isArray(g.b)||g.b.length!==16){g={b:newboard(),s:0,best:g.best||0};save()}
     const $=id=>document.getElementById(id);
     const colors={2:'#e8eaf1',4:'#dbeafe',8:'#bfdbfe',16:'#93c5fd',32:'#60a5fa',64:'#3b82f6',128:'#818cf8',256:'#7c5cff',512:'#a855f7',1024:'#c026d3',2048:'#e11d48'};
     function newboard(){const b=Array(16).fill(0);b[Math.floor(Math.random()*16)]=2;b[Math.floor(Math.random()*16)]=2;return b}
@@ -38,11 +39,9 @@ export function gameApp(spec) {
     function move(dir){
       let moved=false;const b=g.b;
       for(let i=0;i<4;i++){
-        let line=[];for(let j=0;j<4;j++){const idx=dir==='left'?i*4+j:dir==='right'?i*4+3-j:dir==='up'?j*4+i:j===3?i*4+3:12+(3-j)*4+i;line.push(idx)}
+        let line=[];for(let j=0;j<4;j++){const idx=dir==='left'?i*4+j:dir==='right'?i*4+3-j:dir==='up'?j*4+i:12-j*4+i;line.push(idx)}
         let vals=line.map(k=>b[k]).filter(v=>v);
-        if(dir==='right'||dir==='down')vals.reverse();
         const merged=[];for(let k=0;k<vals.length;k++){if(k+1<vals.length&&vals[k]===vals[k+1]){merged.push(vals[k]*2);g.s+=vals[k]*2;k++}else merged.push(vals[k])}
-        if(dir==='right'||dir==='down')merged.reverse();
         while(merged.length<4)merged.push(0);
         line.forEach((idx,k)=>{if(b[idx]!==merged[k])moved=true;b[idx]=merged[k]});
       }

@@ -5,3 +5,5 @@ dist/
 .DS_Store
 tests/*.png
 npm-debug.log*
+# 平台相关 lock 会导致 Linux 沙箱缺少 rollup 原生二进制；由 npm 现场生成
+package-lock.json
