@@ -133,9 +133,9 @@ export function crudApp(spec) {
   const dark = spec.featureFlags.includes('darkmode')
   const E = spec.entity || '记录'
   const seed = [
-    { id: uid(), name: '示例项目 Alpha', category: '产品', status: '进行中', owner: '李明', date: today() },
-    { id: uid(), name: '客户交付 Beta', category: '客户', status: '已完成', owner: '张华', date: today() },
-    { id: uid(), name: '内部工具优化', category: '运营', status: '待开始', owner: '王芳', date: today() },
+    { id: uid(), name: '示例项目 Alpha', cat: '产品', status: '进行中', owner: '李明', date: today() },
+    { id: uid(), name: '客户交付 Beta', cat: '客户', status: '已完成', owner: '张华', date: today() },
+    { id: uid(), name: '内部工具优化', cat: '运营', status: '待开始', owner: '王芳', date: today() },
   ]
   const body = `<div class="app">
     ${topbar(spec.title, E + '管理 · 数据保存在本地', '▦')}
@@ -202,5 +202,5 @@ export function crudApp(spec) {
 }
 
 function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7) }
-function today() { return new Date().toISOString().slice(0, 10) }
+function today() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') }
 function hash(s) { let h = 0; for (let i = 0; i < String(s).length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h).toString(36).slice(0, 6) }

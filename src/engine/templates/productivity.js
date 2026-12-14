@@ -154,7 +154,7 @@ export function notesApp(spec) {
     @media(max-width:720px){.grid[style*="260px"]{grid-template-columns:1fr}}
   `
   const script = `
-    let notes=store.load([{id:uid(),title:'欢迎使用笔记空间',tags:'入门,示例',content:'# 你好！\n\n这是一个可交互的笔记应用。\n\n- 左侧新建和搜索笔记\n- 右侧编辑内容\n- 点击「切换预览」查看 Markdown\n\n所有内容自动保存在本地。',date:today()}]);
+    let notes=store.load([{id:uid(),title:'欢迎使用笔记空间',tags:'入门,示例',content:'# 你好！\\n\\n这是一个可交互的笔记应用。\\n\\n- 左侧新建和搜索笔记\\n- 右侧编辑内容\\n- 点击「切换预览」查看 Markdown\\n\\n所有内容自动保存在本地。',date:today()}]);
     let cur=notes[0]?notes[0].id:null,preview=false;
     const $=id=>document.getElementById(id);
     function save(){store.save(notes)}

@@ -50,8 +50,9 @@ export function chatApp(spec) {
     const replies=['收到你的消息了！这是演示自动回复 🤖','有意思，能再多说一点吗？','我是一个本地演示助手，数据都保存在你的浏览器里。','好的，我记下了 ✓','试试切换上方会话，或新建对话吧！'];
     function send(){const i=$('input');const t=i.value.trim();if(!t)return;
       if(!db.msgs[db.cur])db.msgs[db.cur]=[];
-      db.msgs[db.cur].push({me:true,t,tm:now()});i.value='';save();renderMsgs();
-      setTimeout(()=>{db.msgs[db.cur].push({me:false,t:replies[Math.floor(Math.random()*replies.length)],tm:'刚刚'});save();renderMsgs()},600+Math.random()*500);
+      const sid=db.cur;
+      db.msgs[sid].push({me:true,t,tm:now()});i.value='';save();renderMsgs();
+      setTimeout(()=>{if(!db.msgs[sid])return;db.msgs[sid].push({me:false,t:replies[Math.floor(Math.random()*replies.length)],tm:'刚刚'});save();if(db.cur===sid)renderMsgs()},600+Math.random()*500);
     }
     function now(){return new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})}
     $('send').onclick=send;$('input').onkeydown=e=>{if(e.key==='Enter')send()};

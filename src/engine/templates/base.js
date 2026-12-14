@@ -48,7 +48,7 @@ export function storageJS(key) {
   const store={load(d){try{const v=localStorage.getItem(NS);return v?JSON.parse(v):d}catch(e){return d}},save(v){try{localStorage.setItem(NS,JSON.stringify(v))}catch(e){}},clear(){localStorage.removeItem(NS)}};
   function toast(msg){let t=document.getElementById('_toast');if(!t){t=document.createElement('div');t.id='_toast';t.className='toast';document.body.appendChild(t)}t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
   function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
-  function today(){return new Date().toISOString().slice(0,10)}
+  function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
   `
 }
 
