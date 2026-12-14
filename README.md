@@ -2,7 +2,9 @@
 
 > DeepWisdom ROOT 全栈岗位笔试 · Atoms Demo
 >
-> **在线体验**：https://prism-ai-studio.app.workbuddy.host/?sharecode=PSJFC3GFSN
+> **在线体验（托管）**：https://prism-ai-studio.app.workbuddy.host/?sharecode=PSJFC3GFSN
+>
+> **在线体验（自有服务器）**：http://106.13.146.157/prism-studio/
 
 用一句话描述想法，AI 智能体团队（Iris → Emma → Bob → Alex → Mike）像真正的开发团队一样分工协作，完成需求分析、功能设计、架构设计、编码与质量评审，最终交付一个**可运行、可交互、数据可持久化**的 Web 应用。
 
@@ -162,6 +164,19 @@ npm run build              # 构建通过
 node tests/verify-engine.mjs   # 11 类模板自检：11/11 通过
 node tests/screenshot.mjs      # 浏览器端：渲染、添加任务交互、迭代版本，0 报错
 ```
+
+---
+
+## 八、自有服务器部署说明
+
+部署在 `106.13.146.157` 的 80 端口子路径：`http://106.13.146.157/prism-studio/`
+
+环境特点：80/443 由生产容器 `kms-nginx` 占用（宿主机 nginx 未启用），同机还有 kms/ai-store 等多个生产服务。因此采用**不重启任何容器**的方案：
+
+- **nginx 配置**：`/opt/kms/deploy/prod/nginx/conf.d/prism.conf`，用 `server_name 106.13.146.157` 精确匹配，避开 default_server 的 301 跳转；`location /prism-studio/` 用 `alias` 指向容器内静态目录。
+- **静态文件**：容器内 `/usr/share/nginx/html/prism-studio/`（由 `docker cp` 写入）；宿主机副本 `/opt/kms/deploy/prod/prism-studio/dist/`。
+- **生效方式**：`docker exec kms-nginx nginx -s reload`（不重启容器，生产服务零中断）。
+- **容器重建后恢复**：执行 `bash /opt/kms/deploy/prod/prism-studio/restore.sh`（重新复制文件 + 校验 + reload）。nginx 配置文件本身在挂载目录，容器重建不丢；只有容器内静态文件需要恢复。
 
 ---
 
