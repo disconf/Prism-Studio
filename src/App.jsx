@@ -304,7 +304,7 @@ export default function App() {
                 key={`${activeProject.id}-${activeProject.current}-${refreshKey}`}
                 title="应用预览"
                 srcDoc={activeHTML}
-                sandbox="allow-scripts allow-forms allow-modals allow-popups"
+                sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups"
                 className="preview-frame"
               />
             ) : previewTab === 'code' ? (

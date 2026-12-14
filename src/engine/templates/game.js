@@ -33,7 +33,7 @@ export function gameApp(spec) {
     const colors={2:'#e8eaf1',4:'#dbeafe',8:'#bfdbfe',16:'#93c5fd',32:'#60a5fa',64:'#3b82f6',128:'#818cf8',256:'#7c5cff',512:'#a855f7',1024:'#c026d3',2048:'#e11d48'};
     function newboard(){const b=Array(16).fill(0);b[Math.floor(Math.random()*16)]=2;b[Math.floor(Math.random()*16)]=2;return b}
     function save(){store.save(g)}
-    function render(){const cellV=[...g.b];$('#board').innerHTML=cellV.map(v=>'<div class="cell" style="background:'+(colors[v]||'#1e293b')+';color:'+([2,4,8].includes(v)?'#1a1f36':'#fff')+'">'+(v||'')+'</div>').join('');$('#score').textContent=g.s;$('#best').textContent=g.best}
+    function render(){const cellV=[...g.b];$('board').innerHTML=cellV.map(v=>'<div class="cell" style="background:'+(colors[v]||'#1e293b')+';color:'+([2,4,8].includes(v)?'#1a1f36':'#fff')+'">'+(v||'')+'</div>').join('');$('score').textContent=g.s;$('best').textContent=g.best}
     function spawn(){const e=[];g.b.forEach((v,i)=>{if(!v)e.push(i)});if(e.length)g.b[e[Math.floor(Math.random()*e.length)]]=Math.random()<.9?2:4}
     function move(dir){
       let moved=false;const b=g.b;
@@ -49,7 +49,7 @@ export function gameApp(spec) {
       if(moved){if(g.s>g.best)g.best=g.s;spawn();save();render();if(g.b.includes(2048))toast('🎉 恭喜达到 2048！')}
     }
     document.addEventListener('keydown',e=>{const m={ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down'};if(m[e.key]){e.preventDefault();move(m[e.key])}});
-    $('#restart').onclick=()=>{if(confirm('重新开始游戏？')){g={b:newboard(),s:0,best:g.best};save();render();toast('已重新开始')}};
+    $('restart').onclick=()=>{if(confirm('重新开始游戏？')){g={b:newboard(),s:0,best:g.best};save();render();toast('已重新开始')}};
     render();
   `
   return wrapHTML({ title: spec.title, theme: spec.theme, dark, css, body, script, storeKey: 'prism_game_' + hash(spec.title) })
